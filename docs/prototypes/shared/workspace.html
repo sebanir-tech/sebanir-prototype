@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Sebanir · Module demos</title>
+  <link rel="icon" href="../../../frontend/public/sebanir-logo.png">
+  <link rel="stylesheet" href="workspace/workspace.css">
+  <script defer src="workspace/modules.js"></script>
+  <script defer src="workspace/model.js"></script>
+  <script defer src="workspace/operations.js"></script>
+  <script defer src="workspace/oversight.js"></script>
+  <script defer src="workspace/workspace.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <a class="brand" href="../landing/index.html"><img alt="" src="../../../frontend/public/sebanir-logo.png">Sebanir</a>
+    <div id="location"></div>
+    <div class="identity"><span id="avatar"></span><div id="person"></div></div>
+    <a href="./index.html" aria-label="Sign out" title="Sign out" class="icon">&#xf08b;</a>
+  </header>
+  <div class="frame">
+    <aside>
+      <button id="menu" aria-expanded="false" aria-controls="nav">Workspace menu</button>
+      <nav id="nav" aria-label="Workspace"></nav>
+    </aside>
+    <main>
+      <div class="tools">
+        <a href="#guide" id="directory"><i class="icon" aria-hidden="true">&#xf00a;</i> All modules</a>
+        <span class="synthetic">Prototype · Sample data</span>
+        <label>Preview as <select id="role"></select></label>
+        <label>State <select id="scenario">
+          <option value="normal">Normal</option><option value="empty">Empty</option>
+          <option value="loading">Loading</option><option value="invalid">Invalid</option>
+          <option value="denied">Denied</option><option value="expired">Expired</option><option value="error">Error</option>
+        </select></label>
+        <button id="reset">Reset demo</button>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <div id="content" tabindex="-1"></div>
+    </main>
+  </div>
+  <noscript>Enable JavaScript to explore the synthetic workflows.</noscript>
+</body>
+</html>

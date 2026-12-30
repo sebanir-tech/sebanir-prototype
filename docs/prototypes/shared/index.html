@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b3129" />
+    <meta name="robots" content="noindex" />
+    <title>Sebanir · Shared experience prototype</title>
+    <link rel="icon" href="../../../frontend/public/sebanir-logo.png" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./prototype.js"></script>
+  </head>
+  <body>
+    <div class="prototype-banner" role="note"><span class="pulse"></span> UI prototype <span class="banner-divider">·</span> Synthetic data only <span class="banner-divider">·</span> No real sign-in or transactions</div>
+    <div class="app-frame">
+      <aside class="rail" aria-label="Prototype guide">
+        <a class="brand" href="../landing/index.html" aria-label="Sebanir prototype home"><img src="../../../frontend/public/sebanir-logo.png" alt="" /><span><strong>Sebanir</strong><small>Pharmacy operations</small></span></a>
+        <div class="rail-copy"><span class="overline">D0 / SHARED EXPERIENCE</span><h1>One clear path into every branch.</h1><p>Review the first moments of Sebanir, from sign-in to a workspace that shows only the tools a person needs.</p></div>
+        <ol class="journey" aria-label="Prototype steps">
+          <li data-step="login"><b>01</b><span>Sign in</span></li>
+          <li data-step="mfa"><b>02</b><span>Verify identity</span></li>
+          <li data-step="context"><b>03</b><span>Choose workspace</span></li>
+          <li data-step="workspace"><b>04</b><span>Start work</span></li>
+        </ol>
+        <div class="rail-bottom"><span class="rail-line"></span><p>Designed for owners and branch teams.<br />Desktop and mobile review.</p></div>
+      </aside>
+
+      <main id="main-content" class="main-content">
+        <header class="topbar"><div class="topbar-label"><span class="dot-grid" aria-hidden="true">▦</span> PRODUCT PREVIEW <span class="topbar-separator">/</span> ACCESS FLOW</div><div class="topbar-actions"><span class="secure-pill">● &nbsp;Demo mode</span><a href="./workspace.html#guide" class="inline-action">All modules</a><button type="button" class="help-button" id="reset-button">Start over</button></div></header>
+        <div class="content-wrap">
+          <section id="login-screen" class="screen" aria-labelledby="login-heading">
+            <div class="screen-top"><span class="step-tag">01 — WELCOME BACK</span><span class="quiet-meta">SEBANIR / ACCESS</span></div>
+            <div class="form-layout"><div class="intro"><span class="eyebrow">WORKSPACE ACCESS</span><h2 id="login-heading">Good work starts<br />with the right access<span class="accent">.</span></h2><p>Use this sample flow to explore how your team enters Sebanir. No credentials are sent anywhere.</p><div class="intro-note"><span class="note-icon">↗</span><span>Each person sees only their authorized organizations, branches, and tools.</span></div></div>
+              <form id="login-form" class="card access-card" novalidate><div class="card-heading"><span class="card-icon">↳</span><div><h3>Sign in</h3><p>Continue to your workspace</p></div></div><label for="role">Preview as</label><select id="role" name="role"><option value="owner">Owner</option><option value="manager">Branch manager</option><option value="cashier">Cashier</option><option value="pharmacist">Pharmacist</option><option value="purchaser">Purchaser</option><option value="accountant">Accountant</option><option value="auditor">Auditor</option></select><label for="username">Username</label><input id="username" name="username" autocomplete="username" value="demo.owner" required /><label for="password">Password</label><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter any demo password" required /><button type="button" id="toggle-password" aria-label="Show password">Show</button></div><p id="login-error" class="field-error" role="alert" hidden></p><button type="submit" class="primary-button">Continue <span aria-hidden="true">→</span></button><p class="form-foot">This is a visual prototype. Use any password to continue.</p></form></div>
+            <div class="screen-footer"><span>01 / 04</span><span>Built for focused, accountable work</span></div>
+          </section>
+
+          <section id="mfa-screen" class="screen" aria-labelledby="mfa-heading" hidden>
+            <div class="screen-top"><span class="step-tag">02 — VERIFY IDENTITY</span><span class="quiet-meta">SEBANIR / SECURITY</span></div>
+            <div class="center-stage"><div class="illustration-icon">✳</div><span class="eyebrow">SECOND STEP</span><h2 id="mfa-heading">One more check<br />for a safer workspace<span class="accent">.</span></h2><p>Owner access requires an authenticator code. This preview accepts any six digits.</p><form id="mfa-form" class="card mfa-card" novalidate><label for="mfa-code">6-digit authenticator code</label><input id="mfa-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000 000" aria-describedby="mfa-help" /><p id="mfa-help" class="input-help">Open your authenticator app to find the current code.</p><p id="mfa-error" class="field-error" role="alert" hidden></p><button type="submit" class="primary-button">Verify and continue <span aria-hidden="true">→</span></button></form><button type="button" class="inline-button" data-back="login">← Back to sign in</button></div>
+            <div class="screen-footer"><span>02 / 04</span><span>Identity checked before work begins</span></div>
+          </section>
+
+          <section id="context-screen" class="screen" aria-labelledby="context-heading" hidden>
+            <div class="screen-top"><span class="step-tag">03 — CHOOSE WORKSPACE</span><span class="quiet-meta">SEBANIR / CONTEXT</span></div>
+            <div class="context-layout"><div><span class="eyebrow">YOUR ACCESS</span><h2 id="context-heading">Where are you working today<span class="accent">?</span></h2><p class="section-lead">Choose an organization and branch you are authorized to open. You can switch later without signing out.</p></div><div class="context-controls"><label for="organization">Organization</label><select id="organization"><option value="sebanir-demo">Sebanir Demo Pharmacy</option><option value="second-demo">Riverbend Demo Group</option></select><div class="list-heading"><span>AVAILABLE BRANCHES</span><span id="branch-count">2 branches</span></div><div id="branch-list" class="branch-list" role="radiogroup" aria-label="Available branches"></div><button id="open-workspace" type="button" class="primary-button">Open workspace <span aria-hidden="true">→</span></button><button type="button" class="inline-button" data-back="login">← Sign out</button></div></div>
+            <div class="screen-footer"><span>03 / 04</span><span>Access follows your assignment</span></div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+
+    <div class="scenario-bar" aria-label="Prototype scenarios"><div class="scenario-label"><b>REVIEW STATES</b><span>Try a screen condition</span></div><div class="scenario-actions"><button data-scenario="normal" class="scenario-active">Normal</button><button data-scenario="empty">No access</button><button data-scenario="denied">Denied</button><button data-scenario="expired">Expired</button><button data-scenario="loading">Loading</button><button data-scenario="error">Error</button></div></div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
